@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ғажайып ғарыш</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!-- Қаріп (интернет болмаса, жүйелік қаріп қолданылады) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE   балаларға арналған, мерекелік
+   IDEA    түнгі аспан мен балалар энциклопедиясының жарқын беті
+   PICTURE басуға болатын Күн жүйесі: Күн және сегіз планета
+   COLOUR  түнгі көк фон, ақ мәтін; Күн сарысы, қызғылт, жалбыз жасылы
+   TYPE    Nunito (жуан, дөңгелек) — тақырып та, мәтін де
+   LAYOUT  компьютерде: тақырып, планеталар қатары, астында ақпарат;
+           телефонда: планеталар 4×2 тор, астында ақпарат */
+
+/* ---------- Түстер (бір жерден өзгертуге болады) ---------- */
+:root {
+  color-scheme: dark;
+  --bg: #0b1a4a;        /* түнгі аспан */
+  --bg2: #102466;       /* екінші фон */
+  --panel: #18307a;     /* карталар, панельдер */
+  --ink: #ffffff;       /* мәтін */
+  --soft: #c9d6ff;      /* жұмсақ мәтін */
+  --sun: #ffb21f;       /* негізгі акцент */
+  --pink: #ff5c93;      /* қате / екінші акцент */
+  --mint: #3ee6b0;      /* дұрыс жауап */
+  --u: clamp(26px, 3.6vw, 54px); /* планета өлшемінің бірлігі */
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 600 18px/1.5 "Nunito", "Segoe UI", "Arial Rounded MT Bold", Arial, sans-serif;
+  overflow-x: clip;
+}
+h1, h2 { font-weight: 900; line-height: 1.05; letter-spacing: -.02em; margin: 0 0 .3em; }
+h1 { font-size: clamp(34px, 5.5vw, 64px); }
+h2 { font-size: clamp(30px, 4.2vw, 50px); }
+.lead { color: var(--soft); font-size: clamp(18px, 1.8vw, 22px); margin: 0 0 1.2em; }
+
+/* ---------- Ортақ орналасу ---------- */
+.band {
+  padding-block: clamp(32px, 5vw, 72px);
+  padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px));
+  padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1240px; margin: 0 auto; }
+.alt { background: var(--bg2); }
+
+/* Түймелер: үлкен, тақтада саусақпен басуға ыңғайлы */
+.btn {
+  font: inherit; font-weight: 800; font-size: 20px;
+  min-height: 56px; padding: 0 28px;
+  border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--sun); color: #2a1600;
+  touch-action: manipulation;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn:active { transform: scale(.97); }
+.btn:focus-visible, button:focus-visible, a:focus-visible { outline: 4px solid var(--mint); outline-offset: 3px; }
+.btn.ghost { background: transparent; color: var(--ink); border: 2px solid var(--soft); min-height: 48px; font-size: 17px; padding: 0 18px; }
+
+/* ---------- Мәзір ---------- */
+.top {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px;
+  padding: 10px max(5vw, 16px, env(safe-area-inset-right, 0px)) 10px max(5vw, 16px, env(safe-area-inset-left, 0px));
+  padding-top: calc(10px + env(safe-area-inset-top, 0px));
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid #ffffff22;
+}
+.logo { color: var(--sun); font-weight: 900; font-size: 24px; text-decoration: none; }
+.nav { display: flex; flex-wrap: wrap; gap: 6px; margin-right: auto; }
+.nav a { color: var(--ink); text-decoration: none; font-weight: 800; padding: 10px 14px; border-radius: 999px; }
+.nav a:hover { background: var(--panel); }
+
+/* ---------- 1. Күн жүйесі ---------- */
+.hero {
+  /* жұлдызды аспан: бірнеше нүктелі градиент */
+  background:
+    radial-gradient(2px 2px at 12% 20%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 78% 12%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 40% 70%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 90% 60%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 62% 88%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 25% 92%, #fff 50%, transparent 51%),
+    var(--bg);
+  background-size: 360px 300px, 360px 300px, 360px 300px, 360px 300px, 360px 300px, 360px 300px, auto;
+}
+.system {
+  position: relative;
+  display: flex; align-items: center; justify-content: space-around; gap: 4px;
+  min-height: calc(var(--u) * 3.6);
+  padding-left: calc(var(--u) * 2.4);
+  margin-bottom: 24px;
+}
+/* орбита сызығы */
+.system::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%;
+  border-top: 2px dashed #ffffff30;
+}
+.sun {
+  position: absolute; left: calc(var(--u) * -3); top: 50%;
+  width: calc(var(--u) * 5); height: calc(var(--u) * 5);
+  transform: translateY(-50%); border-radius: 50%;
+  background: radial-gradient(circle at 60% 45%, #fff3b0, var(--sun) 45%, #ff6a1f 100%);
+  box-shadow: 0 0 60px 10px #ffb21f66;
+}
+.planet {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  background: none; border: 0; color: var(--ink); font: inherit; cursor: pointer;
+  padding: 8px 4px; border-radius: 20px; min-width: 56px; min-height: 56px;
+  touch-action: manipulation;
+}
+.planet:hover .ball, .planet[aria-pressed="true"] .ball { transform: scale(1.12); }
+.planet[aria-pressed="true"] .pname { background: var(--sun); color: #2a1600; }
+.pname { font-weight: 800; font-size: clamp(14px, 1.3vw, 18px); padding: 2px 10px; border-radius: 999px; white-space: nowrap; }
+
+/* Планета шары: өлшемі --s арқылы, түсі класс арқылы */
+.ball {
+  display: block; position: relative;
+  width: calc(var(--u) * var(--s)); height: calc(var(--u) * var(--s));
+  border-radius: 50%; transition: transform .2s;
+  box-shadow: inset calc(var(--u) * var(--s) * -.18) calc(var(--u) * var(--s) * -.1) 0 #00000055;
+}
+.p-mercury { background: radial-gradient(circle at 35% 35%, #d8cfc4, #8a7f74); }
+.p-venus   { background: radial-gradient(circle at 35% 35%, #ffe2a8, #d9953f); }
+.p-earth   { background: radial-gradient(circle at 30% 30%, #7fd38a 0 18%, transparent 19%), radial-gradient(circle at 65% 65%, #6fca7c 0 16%, transparent 17%), radial-gradient(circle at 35% 35%, #7cc0ff, #1f63d6); }
+.p-mars    { background: radial-gradient(circle at 35% 35%, #ff9a6b, #b53a1c); }
+.p-jupiter { background: linear-gradient(#f0c99a 0 18%, #c98552 18% 30%, #f3dcbc 30% 46%, #b9703f 46% 56%, #efcfa6 56% 74%, #c98552 74% 84%, #f0c99a 84%); }
+.p-saturn  { background: linear-gradient(#f6e1a6 0 30%, #e3c27a 30% 45%, #f6e1a6 45% 70%, #d9b56a 70%); }
+.p-saturn::after {
+  content: ""; position: absolute; left: -38%; right: -38%; top: 38%; height: 24%;
+  border: calc(var(--u) * .12) solid #f2d896; border-radius: 50%;
+  transform: rotate(-14deg);
+}
+.p-uranus  { background: radial-gradient(circle at 35% 35%, #c8fbf8, #48bfc4); }
+.p-neptune { background: radial-gradient(circle at 35% 35%, #8fb0ff, #2443c9); }
+
+/* Ақпарат панелі */
+.info {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px 36px; align-items: center;
+  background: var(--panel); border-radius: 28px; padding: clamp(20px, 3vw, 36px);
+}
+.info .big { --u: clamp(60px, 9vw, 120px); display: grid; place-items: center; width: calc(var(--u) * 2.2); height: calc(var(--u) * 2.2); }
+.info .big .ball { --s: 1.6 !important; }
+.info h3 { font-size: clamp(30px, 3.6vw, 46px); font-weight: 900; margin: 0; line-height: 1.1; }
+.info .nick { color: var(--sun); font-weight: 800; margin: 2px 0 12px; }
+.info ul { margin: 0; padding-left: 1.2em; font-size: clamp(18px, 1.7vw, 22px); }
+.info li + li { margin-top: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.chip { background: var(--bg); border-radius: 16px; padding: 8px 14px; font-size: 16px; color: var(--soft); }
+.chip b { display: block; color: var(--ink); font-size: 22px; white-space: nowrap; }
+
+/* ---------- 2. Аударылатын карталар ---------- */
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.card {
+  font: inherit; color: inherit; border: 0; padding: 0; background: none; cursor: pointer;
+  perspective: 1200px; min-height: 220px; text-align: left; touch-action: manipulation;
+}
+.inner { position: relative; display: block; width: 100%; height: 100%; min-height: 220px; transition: transform .5s; transform-style: preserve-3d; }
+.card[aria-pressed="true"] .inner { transform: rotateY(180deg); }
+.face {
+  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between;
+  padding: 24px; border-radius: 26px; backface-visibility: hidden;
+}
+.front { background: var(--c); color: #1a1030; }
+.back { background: var(--panel); transform: rotateY(180deg); border: 3px solid var(--c); }
+.face .q { font-size: clamp(22px, 2.2vw, 28px); font-weight: 900; line-height: 1.2; }
+.face .a { font-size: clamp(19px, 1.8vw, 22px); }
+.face .hint { font-size: 15px; font-weight: 800; opacity: .75; }
+
+/* ---------- 3. Ойын ---------- */
+.slots { list-style: none; margin: 0 0 20px; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; }
+.slot {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  min-height: 120px; border: 3px dashed #ffffff40; border-radius: 20px; color: var(--soft); font-weight: 900; font-size: 22px;
+}
+.slot.filled { border-style: solid; border-color: var(--mint); color: var(--ink); }
+.slot .ball { --u: clamp(22px, 2.6vw, 36px); }
+.slot .pname { font-size: 14px; padding: 0; }
+.pool { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; min-height: 120px; }
+.pool .planet { background: var(--panel); padding: 12px 14px; min-width: 110px; }
+.pool .ball { --u: clamp(26px, 3vw, 40px); --s: 1 !important; }
+.planet.shake { animation: shake .4s; }
+@keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+.game-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 20px; }
+.msg { font-size: clamp(20px, 2vw, 26px); font-weight: 900; margin: 0; }
+.msg.ok { color: var(--mint); }
+.msg.bad { color: var(--pink); }
+
+/* ---------- 4. Тест ---------- */
+.quiz { background: var(--panel); border-radius: 28px; padding: clamp(20px, 3vw, 40px); max-width: 900px; }
+.qtop { display: flex; justify-content: space-between; gap: 12px; color: var(--soft); font-weight: 800; }
+.bar { height: 12px; background: var(--bg); border-radius: 99px; margin: 10px 0 20px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--sun); transition: width .3s; }
+.qtext { font-size: clamp(26px, 3vw, 38px); font-weight: 900; line-height: 1.15; margin: 0 0 20px; }
+.answers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.ans {
+  font: inherit; font-size: clamp(20px, 2vw, 26px); font-weight: 800; min-height: 76px;
+  border: 3px solid transparent; border-radius: 20px; background: var(--bg); color: var(--ink); cursor: pointer;
+  touch-action: manipulation;
+}
+.ans:hover:not(:disabled) { border-color: var(--sun); }
+.ans.right { background: var(--mint); color: #062a1e; }
+.ans.wrong { background: var(--pink); color: #2e0614; }
+.ans:disabled { cursor: default; }
+.qfoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 22px; min-height: 56px; }
+.result { text-align: center; }
+.result .stars { font-size: clamp(48px, 7vw, 80px); color: var(--sun); letter-spacing: .1em; }
+.result .score { font-size: clamp(40px, 6vw, 72px); font-weight: 900; margin: 0; }
+
+.foot { color: var(--soft); font-size: 16px; background: var(--bg2); }
+
+/* ---------- Планшет / тар экран ---------- */
+@media (max-width: 900px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .slots { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+/* ---------- Телефон ---------- */
+@media (max-width: 640px) {
+  body { font-size: 17px; }
+  .nav { order: 3; width: 100%; margin-right: 0; }
+  .nav a { padding: 8px 10px; font-size: 16px; }
+  #fsBtn { display: none; } /* телефонда толық экран қажет емес */
+  .system { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-left: 0; --u: 34px; gap: 8px; }
+  .system::before, .sun { display: none; }
+  .planet { min-height: 96px; }
+  .info { grid-template-columns: 1fr; justify-items: start; }
+  .info .big { --u: 56px; }
+  .cards { grid-template-columns: 1fr; }
+  .answers { grid-template-columns: 1fr; }
+  .pool .planet { min-width: 92px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- ЖОҒАРҒЫ МӘЗІР -->
+<header class="top">
+  <a class="logo" href="#planets">Ғажайып ғарыш</a>
+  <nav class="nav">
+    <a href="#planets">Планеталар</a>
+    <a href="#cards">Білесің бе?</a>
+    <a href="#game">Ойын</a>
+    <a href="#quiz">Тест</a>
+  </nav>
+  <button class="btn ghost" id="fsBtn" type="button">Толық экран</button>
+</header>
+
+<main>
+  <!-- 1-БӨЛІМ: Күн жүйесі (планетаны басқанда ақпарат шығады) -->
+  <section id="planets" class="band hero">
+    <div class="wrap">
+      <h1>Күн жүйесіне саяхат</h1>
+      <p class="lead">Планетаны бас та, ол туралы біліп ал.</p>
+      <div class="system" id="system"><div class="sun" aria-hidden="true"></div></div>
+      <article class="info" id="info" aria-live="polite"></article>
+    </div>
+  </section>
+
+  <!-- 2-БӨЛІМ: Аударылатын карталар -->
+  <section id="cards" class="band">
+    <div class="wrap">
+      <h2>Білесің бе?</h2>
+      <p class="lead">Картаны бас, жауабы артында жазулы.</p>
+      <div class="cards" id="cardGrid"></div>
+    </div>
+  </section>
+
+  <!-- 3-БӨЛІМ: Ойын — планеталарды ретімен қою -->
+  <section id="game" class="band alt">
+    <div class="wrap">
+      <h2>Планеталарды ретімен қой</h2>
+      <p class="lead">Күннен бастап ең жақын планетадан ең алысына дейін кезекпен бас.</p>
+      <ol class="slots" id="slots"></ol>
+      <div class="pool" id="pool"></div>
+      <div class="game-foot">
+        <p class="msg" id="gameMsg">Алғашқы планетаны таңда.</p>
+        <button class="btn" id="gameReset" type="button">Қайтадан</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-БӨЛІМ: Шағын тест -->
+  <section id="quiz" class="band">
+    <div class="wrap">
+      <h2>Шағын тест</h2>
+      <div class="quiz" id="quizBox"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="band foot">
+  <div class="wrap">Ғылыми жоба материалы · үлгі нұсқа. Мазмұн мысал ретінде алынды.</div>
+</footer>
+
+<script>
+/* =========================================================
+   Ғажайып ғарыш — интерактивті материал (үлгі нұсқа)
+   Мазмұнды өзгерту үшін тек төмендегі ДЕРЕКТЕР бөлімін түзетіңіз.
+   ========================================================= */
+{
+  /* ================= ДЕРЕКТЕР ================= */
+
+  // Планеталар Күннен қашықтық ретімен. s — суреттегі өлшемі (нақты масштаб емес).
+  const PLANETS = [
+    { id: 'mercury', name: 'Меркурий', nick: 'Күнге ең жақын', s: 0.5,
+      facts: ['Күн жүйесіндегі ең кішкентай планета.', 'Күнді 88 күнде бір айналып шығады.', 'Ауасы жоқ: күндіз өте ыстық, түнде өте суық.'],
+      chips: [['88 күн', 'бір жылы'], ['0', 'серігі']] },
+    { id: 'venus', name: 'Венера', nick: 'Халық атауы: Шолпан', s: 0.9,
+      facts: ['Ең ыстық планета, қалың бұлттары жылуды ұстап тұрады.', 'Таңертең және кешке аспанда жарқырап көрінеді.', 'Басқа планеталарға қарама-қарсы бағытта айналады.'],
+      chips: [['465 °C', 'бетінде'], ['0', 'серігі']] },
+    { id: 'earth', name: 'Жер', nick: 'Біздің үйіміз', s: 1,
+      facts: ['Тіршілік бар екені белгілі жалғыз планета.', 'Бетінің шамамен 70 пайызын су алып жатыр.', 'Жалғыз табиғи серігі бар: Ай.'],
+      chips: [['365 күн', 'бір жылы'], ['1', 'серігі: Ай']] },
+    { id: 'mars', name: 'Марс', nick: 'Қызыл планета', s: 0.62,
+      facts: ['Топырағында темір тот көп, сондықтан қызыл.', 'Мұнда Күн жүйесіндегі ең биік тау Олимп бар.', 'Бетінде роботтар жүріп, зерттеу жүргізуде.'],
+      chips: [['687 күн', 'бір жылы'], ['2', 'серігі']] },
+    { id: 'jupiter', name: 'Юпитер', nick: 'Ең үлкен планета', s: 1.9,
+      facts: ['Ішіне мыңнан астам Жер сыйып кетер еді.', 'Үлкен Қызыл дақ — Жерден де үлкен алып дауыл.', 'Газдан тұрады, оған қонуға болмайды.'],
+      chips: [['12 жыл', 'бір жылы'], ['90+', 'серігі']] },
+    { id: 'saturn', name: 'Сатурн', nick: 'Сақиналы планета', s: 1.6,
+      facts: ['Әдемі сақиналары мұз бен тас кесектерінен тұрады.', 'Өте жеңіл: үлкен суға салса, қалқып жүрер еді.', 'Серіктері өте көп.'],
+      chips: [['29 жыл', 'бір жылы'], ['140+', 'серігі']] },
+    { id: 'uranus', name: 'Уран', nick: 'Шалқасынан айналады', s: 1.2,
+      facts: ['Бүйіріне жатып айналатын жалғыз планета.', 'Түсі көгілдір-жасыл.', 'Өте суық мұзды алып.'],
+      chips: [['84 жыл', 'бір жылы'], ['28', 'серігі']] },
+    { id: 'neptune', name: 'Нептун', nick: 'Күннен ең алыс', s: 1.15,
+      facts: ['Күн жүйесіндегі ең күшті желдер осында соғады.', 'Түсі терең көк.', 'Оны телескоппен ғана көруге болады.'],
+      chips: [['165 жыл', 'бір жылы'], ['16', 'серігі']] },
+  ];
+
+  // Аударылатын карталар: q — сұрақ (алдыңғы бет), a — жауап (артқы бет), c — түс.
+  const CARDS = [
+    { q: 'Күн дегеніміз не?', a: 'Күн — жұлдыз! Бізге ең жақын жұлдыз.', c: '#ffb21f' },
+    { q: 'Ай неге жарқырайды?', a: 'Ай өзі жарық шығармайды, Күннің сәулесін шағылыстырады.', c: '#3ee6b0' },
+    { q: 'Ғарышқа алғаш ұшқан адам кім?', a: 'Юрий Гагарин, 1961 жылы Байқоңырдан ұшқан.', c: '#ff5c93' },
+    { q: 'Байқоңыр қайда орналасқан?', a: 'Қазақстанда! Әлемдегі алғашқы ғарыш айлағы.', c: '#8fb0ff' },
+    { q: 'Қазақтың алғашқы ғарышкері кім?', a: 'Тоқтар Әубәкіров, 1991 жылы ғарышқа ұшқан.', c: '#ffd166' },
+    { q: 'Күн сәулесі Жерге қанша уақытта жетеді?', a: 'Шамамен 8 минутта.', c: '#c8fbf8' },
+  ];
+
+  // Тест сұрақтары: ok — дұрыс жауаптың нөмірі (0-ден бастап).
+  const QUIZ = [
+    { q: 'Ең үлкен планета қайсы?', opts: ['Жер', 'Юпитер', 'Марс'], ok: 1 },
+    { q: 'Қай планетаны «Қызыл планета» дейді?', opts: ['Марс', 'Венера', 'Нептун'], ok: 0 },
+    { q: 'Күн жүйесінде неше планета бар?', opts: ['7', '9', '8'], ok: 2 },
+    { q: 'Біз қай планетада тұрамыз?', opts: ['Сатурн', 'Жер', 'Меркурий'], ok: 1 },
+    { q: 'Сақиналары ең әдемі планета қайсы?', opts: ['Сатурн', 'Марс', 'Венера'], ok: 0 },
+    { q: 'Күнге ең жақын планета қайсы?', opts: ['Нептун', 'Жер', 'Меркурий'], ok: 2 },
+  ];
+
+  /* ================= КӨМЕКШІ ФУНКЦИЯЛАР ================= */
+  const $ = (sel) => document.querySelector(sel);
+  // Планета шарының HTML-і
+  const ball = (p) => `<span class="ball p-${p.id}" style="--s:${p.s}"></span>`;
+  // Тізімді араластыру
+  const shuffle = (arr) => {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+
+  /* ================= 1. КҮН ЖҮЙЕСІ ================= */
+  const system = $('#system');
+  const info = $('#info');
+  system.insertAdjacentHTML('beforeend', PLANETS.map((p, i) =>
+    `<button class="planet" type="button" data-i="${i}" aria-pressed="false">${ball(p)}<span class="pname">${p.name}</span></button>`
+  ).join(''));
+
+  function showPlanet(i) {
+    const p = PLANETS[i];
+    system.querySelectorAll('.planet').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.i === i)));
+    info.innerHTML = `
+      <div class="big">${ball(p)}</div>
+      <div>
+        <h3>${p.name}</h3>
+        <p class="nick">${i + 1}-планета · ${p.nick}</p>
+        <ul>${p.facts.map((f) => `<li>${f}</li>`).join('')}</ul>
+        <div class="chips">${p.chips.map(([v, l]) => `<span class="chip"><b>${v}</b>${l}</span>`).join('')}</div>
+      </div>`;
+  }
+  system.addEventListener('click', (e) => {
+    const b = e.target.closest('.planet');
+    if (b) showPlanet(+b.dataset.i);
+  });
+  showPlanet(2); // басында Жер көрсетіледі
+
+  /* ================= 2. КАРТАЛАР ================= */
+  $('#cardGrid').innerHTML = CARDS.map((c) => `
+    <button class="card" type="button" aria-pressed="false" style="--c:${c.c}">
+      <span class="inner">
+        <span class="face front"><span class="q">${c.q}</span><span class="hint">Басып көр</span></span>
+        <span class="face back"><span class="a">${c.a}</span><span class="hint">Қайта аудару</span></span>
+      </span>
+    </button>`).join('');
+  $('#cardGrid').addEventListener('click', (e) => {
+    const card = e.target.closest('.card');
+    if (card) card.setAttribute('aria-pressed', String(card.getAttribute('aria-pressed') !== 'true'));
+  });
+
+  /* ================= 3. ОЙЫН ================= */
+  const slots = $('#slots');
+  const pool = $('#pool');
+  const msg = $('#gameMsg');
+  let next = 0; // келесі дұрыс планетаның нөмірі
+
+  function setMsg(text, cls) { msg.textContent = text; msg.className = 'msg ' + (cls || ''); }
+
+  function startGame() {
+    next = 0;
+    slots.innerHTML = PLANETS.map((_, i) => `<li class="slot">${i + 1}</li>`).join('');
+    pool.innerHTML = shuffle(PLANETS.map((p, i) => ({ p, i }))).map(({ p, i }) =>
+      `<button class="planet" type="button" data-i="${i}">${ball(p)}<span class="pname">${p.name}</span></button>`
+    ).join('');
+    setMsg('Алғашқы планетаны таңда.');
+  }
+
+  pool.addEventListener('click', (e) => {
+    const b = e.target.closest('.planet');
+    if (!b) return;
+    const i = +b.dataset.i;
+    if (i === next) {
+      // Дұрыс: планетаны өз орнына қоямыз
+      const slot = slots.children[i];
+      slot.classList.add('filled');
+      slot.innerHTML = ball(PLANETS[i]) + `<span class="pname">${PLANETS[i].name}</span>`;
+      b.remove();
+      next++;
+      if (next === PLANETS.length) setMsg('Керемет! Барлығы дұрыс!', 'ok');
+      else setMsg(`Дұрыс! Енді ${next + 1}-планетаны тап.`, 'ok');
+    } else {
+      // Қате: түйме сәл шайқалады
+      b.classList.remove('shake');
+      void b.offsetWidth; // анимацияны қайта іске қосу үшін
+      b.classList.add('shake');
+      setMsg('Қайта байқап көр!', 'bad');
+    }
+  });
+  $('#gameReset').addEventListener('click', startGame);
+  startGame();
+
+  /* ================= 4. ТЕСТ ================= */
+  const box = $('#quizBox');
+  let qi = 0, score = 0;
+
+  function renderQuestion() {
+    const item = QUIZ[qi];
+    box.innerHTML = `
+      <div class="qtop"><span>Сұрақ ${qi + 1} / ${QUIZ.length}</span><span>Ұпай: ${score}</span></div>
+      <div class="bar"><i style="width:${(qi / QUIZ.length) * 100}%"></i></div>
+      <p class="qtext">${item.q}</p>
+      <div class="answers">${item.opts.map((o, k) => `<button class="ans" type="button" data-k="${k}">${o}</button>`).join('')}</div>
+      <div class="qfoot"><p class="msg" id="qmsg"></p></div>`;
+  }
+
+  function renderResult() {
+    const stars = Math.round((score / QUIZ.length) * 3);
+    box.innerHTML = `
+      <div class="result">
+        <div class="stars" aria-label="${stars} жұлдыз">${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
+        <p class="score">${score} / ${QUIZ.length}</p>
+        <p class="lead">${score === QUIZ.length ? 'Сен нағыз ғарышкерсің!' : 'Жақсы! Тағы бір рет байқап көр.'}</p>
+        <button class="btn" type="button" id="qRestart">Қайта бастау</button>
+      </div>`;
+  }
+
+  box.addEventListener('click', (e) => {
+    const a = e.target.closest('.ans');
+    if (a) {
+      const k = +a.dataset.k, ok = QUIZ[qi].ok;
+      box.querySelectorAll('.ans').forEach((b) => { b.disabled = true; });
+      box.querySelectorAll('.ans')[ok].classList.add('right');
+      const m = $('#qmsg');
+      if (k === ok) { score++; m.textContent = 'Дұрыс!'; m.className = 'msg ok'; }
+      else { a.classList.add('wrong'); m.textContent = 'Қате, дұрысы жасылмен белгіленді.'; m.className = 'msg bad'; }
+      box.querySelector('.qfoot').insertAdjacentHTML('beforeend',
+        `<button class="btn" type="button" id="qNext">${qi + 1 < QUIZ.length ? 'Келесі' : 'Нәтиже'}</button>`);
+      return;
+    }
+    if (e.target.id === 'qNext') { qi++; qi < QUIZ.length ? renderQuestion() : renderResult(); }
+    if (e.target.id === 'qRestart') { qi = 0; score = 0; renderQuestion(); }
+  });
+  renderQuestion();
+
+  /* ================= ТОЛЫҚ ЭКРАН (интерактивті тақта үшін) ================= */
+  $('#fsBtn').addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch (err) { /* кейбір браузерлерде рұқсат жоқ — елемейміз */ }
+  });
+}
+</script>
+</body>
+</html>
